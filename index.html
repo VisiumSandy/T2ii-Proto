@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T2ii Transport — Maquette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --navy:          #0b1d3a;
+      --navy-mid:      #0f2a52;
+      --navy-light:    #1a3a72;
+      --accent:        #1a5cdb;
+      --accent-pale:   #e8f0fe;
+      --blue-50:       #f0f5ff;
+      --white:         #ffffff;
+      --text-dark:     #0b1d3a;
+      --text-mid:      #344d7a;
+      --text-soft:     #5a7ab8;
+      --border:        rgba(26,92,219,0.15);
+      --skeleton:      #dce8ff;
+      --skeleton-dark: #b8cef5;
+      --display: 'Clash Display', Georgia, serif;
+      --sans:    'Inter', system-ui, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --container: 1240px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--sans);
+      color: var(--text-dark);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ─── MAQUETTE BANNER ─────────────────────────────────── */
+    .maquette-banner {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9999;
+      background: #f59e0b;
+      color: #1a1a00;
+      text-align: center;
+      padding: 8px 16px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .maquette-banner span { opacity: 0.7; font-weight: 400; margin-left: 8px; }
+
+    /* ─── SKELETON HELPER ─────────────────────────────────── */
+    .sk {
+      background: var(--skeleton);
+      border-radius: var(--radius-sm);
+      display: inline-block;
+    }
+    .sk--dark { background: rgba(255,255,255,0.15); }
+    .sk-block {
+      background: var(--skeleton);
+      border-radius: var(--radius-sm);
+      width: 100%;
+    }
+    .sk-block--dark { background: rgba(255,255,255,0.12); }
+    .sk-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.5;
+    }
+    .sk-label--light { color: rgba(255,255,255,0.5); }
+
+    /* ─── CONTAINER ───────────────────────────────────────── */
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+    /* ═══════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════ */
+    .navbar {
+      position: fixed;
+      top: 36px; /* banner height */
+      left: 0; right: 0;
+      z-index: 100;
+      padding: 0 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      width: 100%;
+      max-width: 860px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 60px;
+      padding: 12px 20px;
+      box-shadow: 0 4px 24px rgba(26,92,219,0.09);
+    }
+    .nav-logo-sk {
+      width: 90px; height: 28px;
+      background: var(--skeleton);
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .nav-links-sk {
+      display: flex; gap: 8px;
+    }
+    .nav-links-sk .sk { height: 14px; }
+    .nav-cta-sk {
+      width: 140px; height: 38px;
+      background: var(--skeleton);
+      border-radius: 60px;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(140deg, #0b1d3a 0%, #0f2a52 55%, #162e5e 100%);
+      display: flex;
+      align-items: center;
+      padding: 140px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(26,92,219,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content {
+      max-width: var(--container);
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge-sk {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 60px;
+      padding: 7px 14px;
+      margin-bottom: 24px;
+    }
+    .badge-dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; }
+    .hero-title-sk { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .hero-sub-sk { margin-bottom: 32px; display: flex; flex-direction: column; gap: 8px; }
+    .hero-ctas-sk { display: flex; gap: 12px; margin-bottom: 32px; }
+    .btn-sk {
+      height: 52px;
+      border-radius: 60px;
+    }
+    .hero-trust-sk {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .trust-item-sk {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .trust-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.15); }
+
+    /* Hero right card */
+    .hero-card-sk {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .hero-card-img-sk {
+      width: 100%;
+      height: 220px;
+      background: rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .hero-card-img-sk::after {
+      content: 'Photo transport';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+    .tracker-sk {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tracker-header-sk {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tracker-steps-sk {
+      display: flex; align-items: center; gap: 0;
+    }
+    .step-sk { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+    .step-dot-sk { width: 10px; height: 10px; border-radius: 50%; }
+    .step-dot-sk.active { background: #4ade80; }
+    .step-dot-sk.pending { background: rgba(255,255,255,0.2); }
+    .step-line-sk { flex: 1; height: 2px; background: rgba(255,255,255,0.1); margin-bottom: 16px; }
+
+    /* ═══════════════════════════════════════════
+       TRUST STATS BAR
+    ═══════════════════════════════════════════ */
+    .trust-stats {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+    }
+    .trust-stats-grid {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .trust-stat-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 28px 0;
+      flex: 1;
+      min-width: 140px;
+    }
+    .trust-icon-sk { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-pale); flex-shrink: 0; }
+    .trust-stat-divider { width: 1px; height: 40px; background: var(--border); }
+
+    /* ═══════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════ */
+    .services {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+    .eyebrow-sk { height: 12px; width: 140px; margin: 0 auto 16px; }
+    .section-title-sk { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .section-intro-sk { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+
+    /* Service featured */
+    .service-featured {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 32px;
+      border: 1px solid var(--border);
+    }
+    .service-featured-img-sk {
+      height: 320px;
+      background: var(--skeleton);
+      position: relative;
+    }
+    .service-featured-img-sk::after {
+      content: 'Photo service';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(26,92,219,0.3);
+    }
+    .service-featured-body {
+      padding: 48px 40px;
+      background: var(--blue-50);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+    }
+    .service-icon-sk { width: 52px; height: 52px; border-radius: 14px; background: var(--skeleton); }
+    .service-badge-sk {
+      position: absolute;
+      top: 16px; left: 16px;
+      height: 30px;
+      width: 140px;
+      background: rgba(26,92,219,0.3);
+      border-radius: 60px;
+    }
+    .service-features-sk { display: flex; flex-direction: column; gap: 8px; }
+    .feature-row-sk { display: flex; align-items: center; gap: 8px; }
+    .check-sk { width: 18px; height: 18px; border-radius: 50%; background: var(--skeleton-dark); flex-shrink: 0; }
+    .service-link-sk { height: 14px; width: 120px; margin-top: 8px; }
+
+    /* Services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .service-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .service-card-img-sk {
+      height: 200px;
+      background: var(--skeleton);
+      position: relative;
+    }
+    .service-card-img-sk::after {
+      content: 'Photo service';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(26,92,219,0.3);
+    }
+    .service-card-body {
+      padding: 32px;
+      background: var(--blue-50);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ═══════════════════════════════════════════
+       AVANTAGES
+    ═══════════════════════════════════════════ */
+    .avantages {
+      background: linear-gradient(135deg, #0b1d3a 0%, #0f2a52 60%, #1a3a72 100%);
+      padding: 100px 0;
+    }
+    .avantages-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .avantages-left {}
+    .avantages-items { margin-top: 48px; display: flex; flex-direction: column; gap: 32px; }
+    .avantage-item { display: flex; align-items: flex-start; gap: 16px; }
+    .avantage-icon-sk { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.1); flex-shrink: 0; }
+    .avantage-stat-sk { height: 28px; width: 80px; margin-bottom: 6px; }
+    .avantage-right {}
+    /* Map placeholder */
+    .map-placeholder {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      height: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+    .map-placeholder-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(26,92,219,0.2);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .map-pills-sk {
+      position: absolute;
+      bottom: 20px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px;
+    }
+    .map-pill-sk {
+      height: 28px;
+      border-radius: 60px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* ═══════════════════════════════════════════
+       DEVIS
+    ═══════════════════════════════════════════ */
+    .devis {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .devis-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .devis-contact-sk { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+    .contact-row-sk { display: flex; align-items: center; gap: 10px; }
+    .contact-icon-sk { width: 32px; height: 32px; border-radius: 8px; background: var(--skeleton); flex-shrink: 0; }
+
+    /* Form */
+    .devis-form-wrap {
+      background: var(--blue-50);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .form-row-sk { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group-sk { display: flex; flex-direction: column; gap: 8px; }
+    .form-label-sk { height: 12px; width: 120px; }
+    .form-input-sk { height: 48px; border-radius: var(--radius-sm); background: var(--white); border: 1px solid var(--border); }
+    .form-textarea-sk { height: 100px; border-radius: var(--radius-sm); background: var(--white); border: 1px solid var(--border); }
+    .form-submit-sk { height: 56px; border-radius: 60px; background: var(--skeleton-dark); margin-top: 4px; }
+
+    /* ═══════════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════════ */
+    .about {
+      padding: 100px 0;
+      background: var(--blue-50);
+    }
+    .about-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-img-sk {
+      height: 480px;
+      border-radius: var(--radius-lg);
+      background: var(--skeleton);
+      position: relative;
+    }
+    .about-img-sk::after {
+      content: 'Photo équipe';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(26,92,219,0.3);
+    }
+    .about-badge-sk {
+      position: absolute;
+      bottom: 24px; right: -20px;
+      width: 130px; height: 64px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 24px rgba(26,92,219,0.12);
+    }
+    .about-text { display: flex; flex-direction: column; gap: 16px; }
+    .value-tags-sk { display: flex; flex-wrap: wrap; gap: 8px; }
+    .value-tag-sk { height: 32px; border-radius: 60px; background: var(--skeleton); }
+    .about-hours-sk { display: flex; align-items: center; gap: 12px; }
+    .hours-icon-sk { width: 40px; height: 40px; border-radius: 10px; background: var(--skeleton); flex-shrink: 0; }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    .footer {
+      background: linear-gradient(135deg, #0b1d3a 0%, #0f2a52 100%);
+      padding: 64px 0 0;
+    }
+    .footer-inner { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+    }
+    .footer-logo-sk { height: 32px; width: 100px; margin-bottom: 14px; }
+    .footer-col h5-sk { height: 13px; width: 80px; margin-bottom: 20px; }
+    .footer-links-sk { display: flex; flex-direction: column; gap: 10px; }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 20px 0;
+    }
+
+    /* ─── SECTION LABEL ───────────────────────────────────── */
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(26,92,219,0.08);
+      border: 1px solid rgba(26,92,219,0.15);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 60px;
+      margin-bottom: 8px;
+    }
+    .section-tag--light {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.6);
+    }
+    .section-tag svg { opacity: 0.6; }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero-content, .service-featured, .avantages-inner, .devis-inner, .about-inner { grid-template-columns: 1fr; }
+      .hero-right, .avantage-right { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .trust-stats-grid { gap: 0; }
+      .trust-stat-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── BANNIÈRE MAQUETTE ─────────────────────────────── -->
+  <div class="maquette-banner">
+    📐 Maquette — T2ii Transport
+    <span>Structure et sections à valider · Contenus à intégrer</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <div class="nav-logo-sk sk"></div>
+
+      <!-- Liens -->
+      <div class="nav-links-sk">
+        <div class="sk" style="width:64px;height:13px;"></div>
+        <div class="sk" style="width:56px;height:13px;"></div>
+        <div class="sk" style="width:50px;height:13px;"></div>
+        <div class="sk" style="width:60px;height:13px;"></div>
+      </div>
+
+      <!-- CTA -->
+      <div class="nav-cta-sk sk"></div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-content">
+
+      <!-- Gauche -->
+      <div class="hero-left">
+        <!-- Badge pill -->
+        <div class="hero-badge-sk">
+          <div class="badge-dot"></div>
+          <div class="sk sk--dark" style="width:180px;height:12px;"></div>
+        </div>
+
+        <!-- Titre -->
+        <div class="hero-title-sk">
+          <div class="sk sk--dark" style="width:280px;height:56px;border-radius:10px;"></div>
+          <div class="sk sk--dark" style="width:340px;height:56px;border-radius:10px;background:rgba(26,92,219,0.4)"></div>
+          <div class="sk sk--dark" style="width:160px;height:56px;border-radius:10px;"></div>
+        </div>
+
+        <!-- Sous-titre -->
+        <div class="hero-sub-sk">
+          <div class="sk sk--dark" style="width:260px;height:14px;"></div>
+          <div class="sk sk--dark" style="width:200px;height:14px;opacity:0.6;"></div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="hero-ctas-sk">
+          <div class="sk sk--dark btn-sk" style="width:190px;background:rgba(26,92,219,0.6);"></div>
+          <div class="sk sk--dark btn-sk" style="width:210px;background:rgba(255,255,255,0.08);"></div>
+        </div>
+
+        <!-- Trust proof -->
+        <div class="hero-trust-sk">
+          <div class="trust-item-sk">
+            <div class="sk sk--dark" style="width:14px;height:14px;border-radius:50%;"></div>
+            <div class="sk sk--dark" style="width:100px;height:11px;"></div>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item-sk">
+            <div class="sk sk--dark" style="width:14px;height:14px;border-radius:50%;"></div>
+            <div class="sk sk--dark" style="width:120px;height:11px;"></div>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item-sk">
+            <div class="sk sk--dark" style="width:14px;height:14px;border-radius:50%;"></div>
+            <div class="sk sk--dark" style="width:90px;height:11px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Droite — carte tracker -->
+      <div class="hero-right">
+        <div class="hero-card-sk">
+          <div class="hero-card-img-sk"></div>
+          <div class="tracker-sk">
+            <div class="tracker-header-sk">
+              <div class="sk sk--dark" style="width:14px;height:14px;border-radius:50%;"></div>
+              <div class="sk sk--dark" style="width:140px;height:11px;"></div>
+            </div>
+            <!-- Steps -->
+            <div class="tracker-steps-sk" style="gap:0">
+              <div class="step-sk">
+                <div class="step-dot-sk active"></div>
+                <div class="sk sk--dark" style="width:60px;height:10px;"></div>
+              </div>
+              <div class="step-line-sk"></div>
+              <div class="step-sk">
+                <div class="step-dot-sk active"></div>
+                <div class="sk sk--dark" style="width:55px;height:10px;"></div>
+              </div>
+              <div class="step-line-sk"></div>
+              <div class="step-sk">
+                <div class="step-dot-sk pending"></div>
+                <div class="sk sk--dark" style="width:60px;height:10px;opacity:0.4;"></div>
+              </div>
+              <div class="step-line-sk"></div>
+              <div class="step-sk">
+                <div class="step-dot-sk pending"></div>
+                <div class="sk sk--dark" style="width:40px;height:10px;opacity:0.4;"></div>
+              </div>
+            </div>
+            <!-- ETA -->
+            <div class="tracker-header-sk">
+              <div class="sk sk--dark" style="width:12px;height:12px;border-radius:50%;"></div>
+              <div class="sk sk--dark" style="width:170px;height:11px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll indicator -->
+    <div style="position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;">
+      <div style="width:1px;height:32px;background:rgba(255,255,255,0.2);"></div>
+      <div class="sk sk--dark" style="width:40px;height:10px;opacity:0.3;"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TRUST STATS BAR
+  ══════════════════════════════════════════ -->
+  <section class="trust-stats">
+    <div class="trust-stats-grid">
+
+      <div class="trust-stat-item">
+        <div class="trust-icon-sk sk"></div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="sk" style="width:55px;height:20px;"></div>
+          <div class="sk" style="width:110px;height:11px;"></div>
+        </div>
+      </div>
+      <div class="trust-stat-divider"></div>
+      <div class="trust-stat-item">
+        <div class="trust-icon-sk sk"></div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="sk" style="width:40px;height:20px;"></div>
+          <div class="sk" style="width:120px;height:11px;"></div>
+        </div>
+      </div>
+      <div class="trust-stat-divider"></div>
+      <div class="trust-stat-item">
+        <div class="trust-icon-sk sk"></div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="sk" style="width:45px;height:20px;"></div>
+          <div class="sk" style="width:105px;height:11px;"></div>
+        </div>
+      </div>
+      <div class="trust-stat-divider"></div>
+      <div class="trust-stat-item">
+        <div class="trust-icon-sk sk"></div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="sk" style="width:50px;height:20px;"></div>
+          <div class="sk" style="width:100px;height:11px;"></div>
+        </div>
+      </div>
+      <div class="trust-stat-divider"></div>
+      <div class="trust-stat-item">
+        <div class="trust-icon-sk sk"></div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="sk" style="width:60px;height:20px;"></div>
+          <div class="sk" style="width:110px;height:11px;"></div>
+        </div>
+      </div>
+      <div class="trust-stat-divider"></div>
+      <div class="trust-stat-item">
+        <div class="trust-icon-sk sk"></div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="sk" style="width:35px;height:20px;"></div>
+          <div class="sk" style="width:130px;height:11px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SERVICES
+  ══════════════════════════════════════════ -->
+  <section class="services" id="services">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="section-tag">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg>
+          Section · Services
+        </div>
+        <div class="section-title-sk">
+          <div class="sk" style="width:300px;height:44px;border-radius:10px;"></div>
+          <div class="sk" style="width:260px;height:44px;border-radius:10px;opacity:0.5;"></div>
+        </div>
+        <div class="section-intro-sk">
+          <div class="sk" style="width:400px;height:13px;"></div>
+          <div class="sk" style="width:340px;height:13px;"></div>
+          <div class="sk" style="width:280px;height:13px;"></div>
+        </div>
+      </div>
+
+      <!-- Service featured -->
+      <div class="service-featured">
+        <div class="service-featured-img-sk" style="position:relative;">
+          <div class="service-badge-sk"></div>
+        </div>
+        <div class="service-featured-body">
+          <div class="service-icon-sk sk"></div>
+          <div class="sk" style="width:260px;height:28px;border-radius:8px;"></div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="sk sk-block" style="height:13px;max-width:380px;"></div>
+            <div class="sk sk-block" style="height:13px;max-width:360px;"></div>
+            <div class="sk sk-block" style="height:13px;max-width:280px;"></div>
+          </div>
+          <div class="service-features-sk">
+            <div class="feature-row-sk"><div class="check-sk"></div><div class="sk" style="width:160px;height:12px;"></div></div>
+            <div class="feature-row-sk"><div class="check-sk"></div><div class="sk" style="width:180px;height:12px;"></div></div>
+            <div class="feature-row-sk"><div class="check-sk"></div><div class="sk" style="width:200px;height:12px;"></div></div>
+          </div>
+          <div class="sk service-link-sk"></div>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-card-img-sk"></div>
+          <div class="service-card-body">
+            <div class="service-icon-sk sk" style="width:44px;height:44px;"></div>
+            <div class="sk" style="width:200px;height:24px;border-radius:8px;"></div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="sk sk-block" style="height:13px;"></div>
+              <div class="sk sk-block" style="height:13px;"></div>
+            </div>
+            <div class="service-features-sk">
+              <div class="feature-row-sk"><div class="check-sk"></div><div class="sk" style="width:140px;height:11px;"></div></div>
+              <div class="feature-row-sk"><div class="check-sk"></div><div class="sk" style="width:160px;height:11px;"></div></div>
+            </div>
+            <div class="sk" style="width:100px;height:13px;margin-top:8px;"></div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-img-sk"></div>
+          <div class="service-card-body">
+            <div class="service-icon-sk sk" style="width:44px;height:44px;"></div>
+            <div class="sk" style="width:220px;height:24px;border-radius:8px;"></div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="sk sk-block" style="height:13px;"></div>
+              <div class="sk sk-block" style="height:13px;"></div>
+            </div>
+            <div class="service-features-sk">
+              <div class="feature-row-sk"><div class="check-sk"></div><div class="sk" style="width:150px;height:11px;"></div></div>
+              <div class="feature-row-sk"><div class="check-sk"></div><div class="sk" style="width:170px;height:11px;"></div></div>
+            </div>
+            <div class="sk" style="width:100px;height:13px;margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       AVANTAGES / POURQUOI T2ii
+  ══════════════════════════════════════════ -->
+  <section class="avantages" id="avantages">
+    <div class="avantages-inner">
+
+      <!-- Gauche -->
+      <div class="avantages-left">
+        <div class="section-tag section-tag--light">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg>
+          Section · Avantages
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;margin-bottom:0;">
+          <div class="sk sk--dark" style="width:300px;height:44px;border-radius:10px;"></div>
+          <div class="sk sk--dark" style="width:260px;height:44px;border-radius:10px;opacity:0.5;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:16px;">
+          <div class="sk sk--dark" style="width:100%;max-width:380px;height:13px;"></div>
+          <div class="sk sk--dark" style="width:100%;max-width:340px;height:13px;"></div>
+        </div>
+
+        <div class="avantages-items">
+          <div class="avantage-item">
+            <div class="avantage-icon-sk"></div>
+            <div style="display:flex;flex-direction:column;gap:7px;flex:1;">
+              <div class="sk sk--dark avantage-stat-sk"></div>
+              <div class="sk sk--dark" style="width:160px;height:16px;border-radius:6px;"></div>
+              <div class="sk sk--dark" style="width:100%;height:12px;"></div>
+              <div class="sk sk--dark" style="width:80%;height:12px;"></div>
+            </div>
+          </div>
+          <div class="avantage-item">
+            <div class="avantage-icon-sk"></div>
+            <div style="display:flex;flex-direction:column;gap:7px;flex:1;">
+              <div class="sk sk--dark avantage-stat-sk" style="width:100px;"></div>
+              <div class="sk sk--dark" style="width:180px;height:16px;border-radius:6px;"></div>
+              <div class="sk sk--dark" style="width:100%;height:12px;"></div>
+              <div class="sk sk--dark" style="width:75%;height:12px;"></div>
+            </div>
+          </div>
+          <div class="avantage-item">
+            <div class="avantage-icon-sk"></div>
+            <div style="display:flex;flex-direction:column;gap:7px;flex:1;">
+              <div class="sk sk--dark avantage-stat-sk" style="width:60px;"></div>
+              <div class="sk sk--dark" style="width:200px;height:16px;border-radius:6px;"></div>
+              <div class="sk sk--dark" style="width:100%;height:12px;"></div>
+              <div class="sk sk--dark" style="width:85%;height:12px;"></div>
+            </div>
+          </div>
+          <div class="avantage-item">
+            <div class="avantage-icon-sk"></div>
+            <div style="display:flex;flex-direction:column;gap:7px;flex:1;">
+              <div class="sk sk--dark avantage-stat-sk" style="width:70px;"></div>
+              <div class="sk sk--dark" style="width:140px;height:16px;border-radius:6px;"></div>
+              <div class="sk sk--dark" style="width:100%;height:12px;"></div>
+              <div class="sk sk--dark" style="width:90%;height:12px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Droite — Carte France -->
+      <div class="avantage-right">
+        <div class="map-placeholder">
+          <div class="map-placeholder-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="sk sk--dark" style="width:140px;height:12px;opacity:0.4;"></div>
+          <div class="sk sk--dark" style="width:100px;height:10px;opacity:0.25;"></div>
+
+          <!-- Points villes -->
+          <div style="position:absolute;top:40%;left:45%;">
+            <div style="width:10px;height:10px;border-radius:50%;background:white;opacity:0.8;"></div>
+          </div>
+          <div style="position:absolute;top:28%;left:40%;">
+            <div style="width:10px;height:10px;border-radius:50%;background:white;opacity:0.8;"></div>
+          </div>
+
+          <div class="map-pills-sk">
+            <div class="map-pill-sk" style="width:90px;"></div>
+            <div class="map-pill-sk" style="width:90px;"></div>
+            <div class="map-pill-sk" style="width:100px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       DEVIS
+  ══════════════════════════════════════════ -->
+  <section class="devis" id="devis">
+    <div class="devis-inner">
+
+      <!-- Gauche -->
+      <div class="devis-left">
+        <div class="section-tag">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg>
+          Section · Devis
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+          <div class="sk" style="width:260px;height:44px;border-radius:10px;"></div>
+          <div class="sk" style="width:200px;height:44px;border-radius:10px;opacity:0.5;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:16px;">
+          <div class="sk" style="width:100%;max-width:360px;height:13px;"></div>
+          <div class="sk" style="width:280px;height:13px;"></div>
+        </div>
+        <div class="devis-contact-sk">
+          <div class="contact-row-sk">
+            <div class="contact-icon-sk sk"></div>
+            <div class="sk" style="width:160px;height:13px;"></div>
+          </div>
+          <div class="contact-row-sk">
+            <div class="contact-icon-sk sk"></div>
+            <div class="sk" style="width:140px;height:13px;"></div>
+          </div>
+          <div class="contact-row-sk">
+            <div class="contact-icon-sk sk"></div>
+            <div class="sk" style="width:180px;height:13px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Droite — formulaire -->
+      <div class="devis-form-wrap">
+        <div class="form-row-sk">
+          <div class="form-group-sk">
+            <div class="sk form-label-sk"></div>
+            <div class="form-input-sk"></div>
+          </div>
+          <div class="form-group-sk">
+            <div class="sk form-label-sk"></div>
+            <div class="form-input-sk"></div>
+          </div>
+        </div>
+        <div class="form-row-sk">
+          <div class="form-group-sk">
+            <div class="sk form-label-sk"></div>
+            <div class="form-input-sk"></div>
+          </div>
+          <div class="form-group-sk">
+            <div class="sk form-label-sk"></div>
+            <div class="form-input-sk"></div>
+          </div>
+        </div>
+        <div class="form-group-sk">
+          <div class="sk form-label-sk"></div>
+          <div class="form-input-sk"></div>
+        </div>
+        <div class="form-group-sk">
+          <div class="sk form-label-sk"></div>
+          <div class="form-textarea-sk"></div>
+        </div>
+        <div class="form-submit-sk sk-block"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       À PROPOS
+  ══════════════════════════════════════════ -->
+  <section class="about" id="about">
+    <div class="about-inner">
+
+      <!-- Image -->
+      <div class="about-img-sk" style="position:relative;">
+        <div class="about-badge-sk"></div>
+      </div>
+
+      <!-- Texte -->
+      <div class="about-text">
+        <div class="section-tag">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg>
+          Section · À propos
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+          <div class="sk" style="width:280px;height:40px;border-radius:10px;"></div>
+          <div class="sk" style="width:240px;height:40px;border-radius:10px;opacity:0.5;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="sk sk-block" style="height:13px;"></div>
+          <div class="sk sk-block" style="height:13px;"></div>
+          <div class="sk sk-block" style="height:13px;"></div>
+          <div class="sk" style="width:70%;height:13px;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="sk sk-block" style="height:13px;"></div>
+          <div class="sk" style="width:80%;height:13px;"></div>
+        </div>
+        <div class="value-tags-sk">
+          <div class="value-tag-sk sk" style="width:90px;"></div>
+          <div class="value-tag-sk sk" style="width:76px;"></div>
+          <div class="value-tag-sk sk" style="width:110px;"></div>
+          <div class="value-tag-sk sk" style="width:100px;"></div>
+        </div>
+        <div class="about-hours-sk">
+          <div class="hours-icon-sk sk"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="sk" style="width:130px;height:14px;"></div>
+            <div class="sk" style="width:90px;height:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-top">
+
+        <!-- Brand -->
+        <div>
+          <div class="sk sk--dark footer-logo-sk"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px;">
+            <div class="sk sk--dark" style="width:100%;height:12px;"></div>
+            <div class="sk sk--dark" style="width:80%;height:12px;"></div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <div class="sk sk--dark" style="width:36px;height:36px;border-radius:50%;"></div>
+            <div class="sk sk--dark" style="width:36px;height:36px;border-radius:50%;"></div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <div class="section-tag section-tag--light" style="margin-bottom:16px;">Navigation</div>
+          <div class="footer-links-sk">
+            <div class="sk sk--dark" style="width:110px;height:12px;"></div>
+            <div class="sk sk--dark" style="width:90px;height:12px;"></div>
+            <div class="sk sk--dark" style="width:130px;height:12px;"></div>
+            <div class="sk sk--dark" style="width:70px;height:12px;"></div>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <div class="section-tag section-tag--light" style="margin-bottom:16px;">Services</div>
+          <div class="footer-links-sk">
+            <div class="sk sk--dark" style="width:150px;height:12px;"></div>
+            <div class="sk sk--dark" style="width:170px;height:12px;"></div>
+            <div class="sk sk--dark" style="width:140px;height:12px;"></div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <div class="section-tag section-tag--light" style="margin-bottom:16px;">Contact</div>
+          <div class="footer-links-sk">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="sk sk--dark" style="width:16px;height:16px;border-radius:4px;"></div>
+              <div class="sk sk--dark" style="width:130px;height:12px;"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="sk sk--dark" style="width:16px;height:16px;border-radius:4px;"></div>
+              <div class="sk sk--dark" style="width:120px;height:12px;"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="sk sk--dark" style="width:16px;height:16px;border-radius:4px;"></div>
+              <div class="sk sk--dark" style="width:90px;height:12px;"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="sk sk--dark" style="width:240px;height:11px;"></div>
+        <div style="display:flex;gap:20px;">
+          <div class="sk sk--dark" style="width:100px;height:11px;"></div>
+          <div class="sk sk--dark" style="width:180px;height:11px;"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
